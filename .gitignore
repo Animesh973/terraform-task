@@ -1,0 +1,20 @@
+
+# Terraform working directory
+**/.terraform/*
+
+# Terraform state files and backups
+*.tfstate
+*.tfstate.*
+**/terraform-state-backup.json
+
+# Terraform variable files
+*.tfvars
+*.tfvars.json
+
+# Sensitive keys
+*.pem
+*.key
+
+# Terraform crash logs
+crash.log
+crash.*.log
