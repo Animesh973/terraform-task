@@ -10,11 +10,7 @@ permissions:
   contents: read
 
 jobs:
-
-  # ---------------------------
-  # DEV DEPLOYMENT
-  # ---------------------------
-
+ # DEV
   deploy-dev:
     name: Deploy DEV
     runs-on: ubuntu-latest
@@ -55,10 +51,7 @@ jobs:
         run: terraform apply -input=false -auto-approve dev.tfplan
         working-directory: environments/dev
 
-  # ---------------------------
-  # PROD PLAN
-  # ---------------------------
-
+# PROD
   plan-prod:
     name: Plan PROD
     runs-on: ubuntu-latest
@@ -100,10 +93,8 @@ jobs:
           path: environments/prod/prod.tfplan
           retention-days: 1
 
-  # ---------------------------
-  # PROD APPLY
-  # ---------------------------
-
+ # PROD 
+ 
   apply-prod:
     name: Apply PROD
     runs-on: ubuntu-latest
