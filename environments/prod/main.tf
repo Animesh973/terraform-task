@@ -216,8 +216,8 @@ module "vpc2_nat" {
     aws_route.vpc2_public_internet
   ]
 }
-# Security groups for public VPC1
 
+# Security groups for public VPC1
 module "public_sg" {
   source                     = "../../modules/security-group"
   vpc_id                     = module.vpc1.vpc_id
@@ -228,7 +228,6 @@ module "public_sg" {
 }
 
 # Security Group for Private EC2
-
 module "private_sg" {
   source = "../../modules/security-group"
 
@@ -420,7 +419,13 @@ resource "aws_iam_instance_profile" "vpc2_s3_profile" {
   role = aws_iam_role.vpc2_s3_role.name
 }
 
-
+backend "s3" {
+  bucket       = "terraform-state-272037674678-ap-southeast-2-demo-bucket-vk-18"
+  key          = "prod/terraform.tfstate"
+  region       = "ap-southeast-2"
+  encrypt      = true
+  use_lockfile = true
+}
 
 
 

@@ -421,8 +421,13 @@ resource "aws_iam_instance_profile" "vpc2_s3_profile" {
 }
 
 
-
-
+backend "s3" {
+  bucket       = "terraform-state-272037674678-ap-southeast-2-unique"
+  key          = "dev/terraform.tfstate"
+  region       = "ap-southeast-2"
+  encrypt      = true
+  use_lockfile = true
+}
 
 
 
