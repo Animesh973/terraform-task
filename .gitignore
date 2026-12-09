@@ -10,7 +10,7 @@
 # Terraform variable files
 *.tfvars
 *.tfvars.json
-
+*.tfplan
 # Sensitive keys
 *.pem
 *.key
