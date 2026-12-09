@@ -43,15 +43,27 @@ jobs:
         run: terraform validate
         working-directory: environments/dev
 
-      - name: Terraform Plan
+      - name: Terraform Plan DEV
         working-directory: environments/dev
-        run: terraform plan -input=false -var-file="terraform.tfvars" -out=dev.tfplan
+        env:
+          TF_VAR_environment: ${{ secrets.DEV_ENVIRONMENT }}
+          TF_VAR_aws_region: ${{ secrets.DEV_AWS_REGION }}
+          TF_VAR_vpc1_cidr: ${{ secrets.DEV_VPC1_CIDR }}
+          TF_VAR_vpc2_cidr: ${{ secrets.DEV_VPC2_CIDR }}
+          TF_VAR_public_subnet_cidr: ${{ secrets.DEV_PUBLIC_SUBNET_CIDR }}
+          TF_VAR_private_subnet_cidr: ${{ secrets.DEV_PRIVATE_SUBNET_CIDR }}
+          TF_VAR_admin_cidr: ${{ secrets.DEV_ADMIN_CIDR }}
+          TF_VAR_key_name: ${{ secrets.DEV_KEY_NAME }}
+          TF_VAR_instance_type: ${{ secrets.DEV_INSTANCE_TYPE }}
+          TF_VAR_vpc1_private_subnet_cidr: ${{ secrets.DEV_VPC1_PRIVATE_SUBNET_CIDR }}
+          TF_VAR_vpc2_public_subnet_cidr: ${{ secrets.DEV_VPC2_PUBLIC_SUBNET_CIDR }}
+        run: terraform plan -input=false -out=dev.tfplan
 
       - name: Terraform Apply DEV
         working-directory: environments/dev
         run: terraform apply -input=false dev.tfplan
 
-# PROD
+# PROD-Plan
   plan-prod:
     name: Plan PROD
     runs-on: ubuntu-latest
@@ -82,10 +94,22 @@ jobs:
         run: terraform validate
         working-directory: environments/prod
 
-      - name: Terraform Plan PROD
+       - name: Terraform Plan PROD
         working-directory: environments/prod
-        run: terraform plan -input=false -var-file="terraform.tfvars" -out=prod.tfplan
-
+        env:
+          TF_VAR_environment: ${{ secrets.PROD_ENVIRONMENT }}
+          TF_VAR_aws_region: ${{ secrets.PROD_AWS_REGION }}
+          TF_VAR_vpc1_cidr: ${{ secrets.PROD_VPC1_CIDR }}
+          TF_VAR_vpc2_cidr: ${{ secrets.PROD_VPC2_CIDR }}
+          TF_VAR_public_subnet_cidr: ${{ secrets.PROD_PUBLIC_SUBNET_CIDR }}
+          TF_VAR_private_subnet_cidr: ${{ secrets.PROD_PRIVATE_SUBNET_CIDR }}
+          TF_VAR_admin_cidr: ${{ secrets.PROD_ADMIN_CIDR }}
+          TF_VAR_key_name: ${{ secrets.PROD_KEY_NAME }}
+          TF_VAR_instance_type: ${{ secrets.PROD_INSTANCE_TYPE }}
+          TF_VAR_vpc1_private_subnet_cidr: ${{ secrets.PROD_VPC1_PRIVATE_SUBNET_CIDR }}
+          TF_VAR_vpc2_public_subnet_cidr: ${{ secrets.PROD_VPC2_PUBLIC_SUBNET_CIDR }}
+        run: terraform plan -input=false -out=prod.tfplan
+        
       - name: Upload PROD plan
         uses: actions/upload-artifact@v4
         with:
