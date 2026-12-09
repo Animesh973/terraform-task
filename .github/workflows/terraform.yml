@@ -44,12 +44,12 @@ jobs:
         working-directory: environments/dev
 
       - name: Terraform Plan
-        run: terraform plan -input=false -out=dev.tfplan
         working-directory: environments/dev
+        run: terraform plan -input=false -var-file="terraform.tfvars" -out=dev.tfplan
 
       - name: Terraform Apply DEV
-        run: terraform apply -input=false -auto-approve dev.tfplan
         working-directory: environments/dev
+        run: terraform apply -input=false dev.tfplan
 
 # PROD
   plan-prod:
@@ -83,8 +83,8 @@ jobs:
         working-directory: environments/prod
 
       - name: Terraform Plan PROD
-        run: terraform plan -input=false -out=prod.tfplan
         working-directory: environments/prod
+        run: terraform plan -input=false -var-file="terraform.tfvars" -out=prod.tfplan
 
       - name: Upload PROD plan
         uses: actions/upload-artifact@v4
@@ -130,5 +130,5 @@ jobs:
           path: environments/prod
 
       - name: Terraform Apply PROD
-        run: terraform apply -input=false -auto-approve prod.tfplan
         working-directory: environments/prod
+        run: terraform apply -input=false prod.tfplan
