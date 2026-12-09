@@ -94,7 +94,7 @@ jobs:
         run: terraform validate
         working-directory: environments/prod
 
-       - name: Terraform Plan PROD
+      - name: Terraform Plan PROD
         working-directory: environments/prod
         env:
           TF_VAR_environment: ${{ secrets.PROD_ENVIRONMENT }}
@@ -109,7 +109,7 @@ jobs:
           TF_VAR_vpc1_private_subnet_cidr: ${{ secrets.PROD_VPC1_PRIVATE_SUBNET_CIDR }}
           TF_VAR_vpc2_public_subnet_cidr: ${{ secrets.PROD_VPC2_PUBLIC_SUBNET_CIDR }}
         run: terraform plan -input=false -out=prod.tfplan
-        
+
       - name: Upload PROD plan
         uses: actions/upload-artifact@v4
         with:
@@ -117,7 +117,7 @@ jobs:
           path: environments/prod/prod.tfplan
           retention-days: 1
 
- # PROD 
+ # PROD-Apply 
  
   apply-prod:
     name: Apply PROD
